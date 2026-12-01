@@ -670,7 +670,7 @@ blocks:
             - make test.js
         - name: Browser Tests
           commands:
-            - make test.ex TEST_FILE='test/browser/**/*.exs test/browser/*.exs'
+            - make test.ex TEST_FILE="${TEST_FILE:-test/browser/**/*.exs test/browser/*.exs}"
           parallelism: 5
   - name: "Front: Deployment Preconditions"
     dependencies:
