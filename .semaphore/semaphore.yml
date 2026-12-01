@@ -5,9 +5,6 @@ agent:
     type: f1-standard-2
     os_image: ubuntu2404
 global_job_config:
-  secrets:
-    - name: semreg-semaphoredev-credentials
-    - name: semaphoreci-dockerhub
   env_vars:
     # makes buildkit logs more suitable for CI environment
     - name: BUILDKIT_PROGRESS
@@ -21,9 +18,6 @@ global_job_config:
 
   prologue:
     commands:
-      - echo $DOCKER_PASSWORD | docker login --username "$DOCKER_USERNAME" --password-stdin || echo "Docker login failed, but continuing the build process." && true
-      - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST || echo "Semaphore Registry login failed, but continuing the build process." && true
-      - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       - sem-version ruby 3.3
       - checkout
   epilogue:
@@ -93,7 +87,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Audit: Deployment Preconditions"
@@ -111,7 +105,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd ee/audit
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -166,7 +160,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "ArtifactHub: Deployment Preconditions"
@@ -184,7 +178,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd artifacthub
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -253,7 +247,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Auth: Deployment Preconditions"
@@ -271,7 +265,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd auth
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -343,7 +337,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Badge: Deployment Preconditions"
@@ -361,7 +355,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd badge
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -434,7 +428,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "BranchHub: Deployment Preconditions"
@@ -453,7 +447,7 @@ blocks:
         commands:
           - checkout && cd branch_hub
           - sem-version ruby 3.0
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -495,8 +489,6 @@ blocks:
     run:
       when: "change_in('/dashboardhub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: "test"
@@ -505,8 +497,6 @@ blocks:
       prologue:
         commands:
           - checkout && cd dashboardhub
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       jobs:
         - name: "Build test image"
           commands:
@@ -517,8 +507,6 @@ blocks:
     run:
       when: "change_in('/dashboardhub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: "prod"
@@ -527,8 +515,6 @@ blocks:
       prologue:
         commands:
           - checkout && cd dashboardhub
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       jobs:
         - name: "Build prod image"
           commands:
@@ -539,8 +525,6 @@ blocks:
     run:
       when: "change_in('/dashboardhub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: "prod"
@@ -553,9 +537,7 @@ blocks:
           - checkout && cd dashboardhub
           - sudo chmod 600 ~/.ssh/id_rsa
           - sem-version ruby 3.0
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -572,8 +554,6 @@ blocks:
     run:
       when: "change_in('/dashboardhub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: test
@@ -582,9 +562,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd dashboardhub
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
-          - make pull
+          - make build
       jobs:
         - name: "Lint"
           commands:
@@ -638,7 +616,7 @@ blocks:
         commands:
           - checkout
           - cd docs
-          - make pull
+          - make build
           - make build
       jobs:
         - name: Lint
@@ -657,14 +635,10 @@ blocks:
         machine:
           type: f1-standard-4
           os_image: ubuntu2404
-      secrets:
-        - name: semreg-semaphoredev-credentials
       prologue:
         commands:
           - checkout && cd front
           - '[ -d $SEMAPHORE_GIT_DIR ] && sudo chown -R $(id -u ${USER}):$(id -g ${USER}) $SEMAPHORE_GIT_DIR || echo "$SEMAPHORE_GIT_DIR not present"'
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       env_vars:
         - name: MIX_ENV
           value: test
@@ -682,14 +656,10 @@ blocks:
       env_vars:
         - name: MIX_ENV
           value: test
-      secrets:
-        - name: semreg-semaphoredev-credentials
       prologue:
         commands:
           - checkout && cd front
           - '[ -d $SEMAPHORE_GIT_DIR ] && sudo chown -R $(id -u ${USER}):$(id -g ${USER}) $SEMAPHORE_GIT_DIR || echo "$SEMAPHORE_GIT_DIR not present"'
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
           - make build
       jobs:
         - name: Elixir Tests
@@ -711,25 +681,21 @@ blocks:
       env_vars:
         - name: MIX_ENV
           value: test
-      secrets:
-        - name: semreg-semaphoredev-credentials
       prologue:
         commands:
           - checkout && cd front
           - '[ -d $SEMAPHORE_GIT_DIR ] && sudo chown -R $(id -u ${USER}):$(id -g ${USER}) $SEMAPHORE_GIT_DIR || echo "$SEMAPHORE_GIT_DIR not present"'
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       jobs:
         - name: Javascript
           commands:
-            - make pull
+            - make build
             - make coverage.js
         - name: Typescript - compilation
           env_vars:
             - name: REPORT_NAME
               value: Typescript compilation
           commands:
-            - make pull
+            - make build
             - make compile.ts
         - name: Elixir code check
           commands:
@@ -753,14 +719,10 @@ blocks:
         machine:
           type: f1-standard-4
           os_image: ubuntu2404
-      secrets:
-        - name: semreg-semaphoredev-credentials
       prologue:
         commands:
           - checkout && cd front
           - '[ -d $SEMAPHORE_GIT_DIR ] && sudo chown -R $(id -u ${USER}):$(id -g ${USER}) $SEMAPHORE_GIT_DIR || echo "$SEMAPHORE_GIT_DIR not present"'
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       env_vars:
         - name: MIX_ENV
           value: prod
@@ -775,14 +737,10 @@ blocks:
     run:
       when: "change_in('/front', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       prologue:
         commands:
           - checkout && cd front
           - '[ -d $SEMAPHORE_GIT_DIR ] && sudo chown -R $(id -u ${USER}):$(id -g ${USER}) $SEMAPHORE_GIT_DIR || echo "$SEMAPHORE_GIT_DIR not present"'
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       env_vars:
         - name: MIX_ENV
           value: prod
@@ -841,7 +799,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Guard: Deployment Preconditions"
@@ -859,7 +817,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd guard
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -949,7 +907,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd hooks_receiver
-          - make pull
+          - make build
       jobs:
         - name: "HooksReceiver Check code"
           commands:
@@ -1038,7 +996,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd hooks_processor
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -1122,7 +1080,7 @@ blocks:
         commands:
           - checkout && cd ee/gofer
           - sem-version ruby 2.7
-          - make pull
+          - make build
       jobs:
         - name: "Scan dependencies"
           commands:
@@ -1197,7 +1155,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "GithubNotifier: Deployment Preconditions"
@@ -1215,7 +1173,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd github_notifier
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -1894,7 +1852,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Pre-flight Checks: Deployment Preconditions"
@@ -1912,7 +1870,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd ee/pre_flight_checks
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -1985,7 +1943,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "ProjectHub: Deployment Preconditions"
@@ -2003,7 +1961,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd projecthub
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2074,7 +2032,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "ProjectHub REST API: Deployment Preconditions"
@@ -2092,7 +2050,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd projecthub-rest-api
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2145,7 +2103,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "public-api-gateway: Deployment Preconditions"
@@ -2163,7 +2121,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd public-api-gateway
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2216,7 +2174,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Repohub: Deployment Preconditions"
@@ -2234,7 +2192,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd repohub
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2251,8 +2209,6 @@ blocks:
     run:
       when: "change_in('/repohub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: repohub-integration
       env_vars:
         - name: DOCKER_BUILDKIT
           value: "1"
@@ -2305,7 +2261,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "RBAC CE: Deployment Preconditions"
@@ -2323,7 +2279,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd rbac/ce
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2396,7 +2352,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "RBAC EE: Deployment Preconditions"
@@ -2414,7 +2370,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd ee/rbac
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2458,8 +2414,6 @@ blocks:
     run:
       when: "change_in('/repository_hub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: "test"
@@ -2469,8 +2423,6 @@ blocks:
         commands:
           - checkout && cd repository_hub
           - '[ -d $SEMAPHORE_GIT_DIR ] && sudo chown -R $(id -u ${USER}):$(id -g ${USER}) $SEMAPHORE_GIT_DIR || echo "$SEMAPHORE_GIT_DIR not present"'
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       jobs:
         - name: "Build test image"
           commands:
@@ -2481,8 +2433,6 @@ blocks:
     run:
       when: "change_in('/repository_hub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: "prod"
@@ -2492,12 +2442,10 @@ blocks:
         commands:
           - checkout && cd repository_hub
           - '[ -d $SEMAPHORE_GIT_DIR ] && sudo chown -R $(id -u ${USER}):$(id -g ${USER}) $SEMAPHORE_GIT_DIR || echo "$SEMAPHORE_GIT_DIR not present"'
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "RepositoryHub Deployment Preconditions"
@@ -2505,8 +2453,6 @@ blocks:
     run:
       when: "change_in('/repository_hub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: "prod"
@@ -2517,9 +2463,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd repository_hub
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2536,8 +2480,6 @@ blocks:
     run:
       when: "change_in('/repository_hub', {pipeline_file: 'ignore', default_branch: 'main'})"
     task:
-      secrets:
-        - name: semreg-semaphoredev-credentials
       env_vars:
         - name: MIX_ENV
           value: test
@@ -2546,9 +2488,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd repository_hub
-          - echo $SEMAPHORE_REGISTRY_PASSWORD | docker login --username "$SEMAPHORE_REGISTRY_USERNAME" --password-stdin $SEMAPHORE_REGISTRY_HOST
-          - export REGISTRY_HOST=$SEMAPHORE_REGISTRY_HOST
-          - make pull
+          - make build
       jobs:
         - name: "Lint"
           commands:
@@ -2576,7 +2516,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Loghub2: Deployment Preconditions"
@@ -2594,7 +2534,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd loghub2
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2647,7 +2587,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "MCP Server: Deployment Preconditions"
@@ -2665,7 +2605,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd mcp_server
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2716,7 +2656,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Encryptor: Deployment Preconditions"
@@ -2734,7 +2674,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd encryptor
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2785,7 +2725,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Bootstrapper: Deployment Preconditions"
@@ -2803,7 +2743,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd bootstrapper
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2854,7 +2794,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Self-Hosted-Hub: Deployment Preconditions"
@@ -2872,7 +2812,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd self_hosted_hub
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -2941,7 +2881,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Secrethub: Deployment Preconditions"
@@ -2959,7 +2899,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd secrethub
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3030,7 +2970,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Notifications: Deployment Preconditions"
@@ -3048,7 +2988,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd notifications
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3121,7 +3061,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "APIv1alpha: Deployment Preconditions"
@@ -3139,7 +3079,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd public-api/v1alpha
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3210,7 +3150,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "APIv2: Deployment Preconditions"
@@ -3229,7 +3169,7 @@ blocks:
         commands:
           - checkout && cd public-api/v2
           - sem-version ruby 3.3
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3348,7 +3288,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Github Hooks: Provision Prod Image"
@@ -3367,7 +3307,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Github Hooks: Deployment Preconditions"
@@ -3385,7 +3325,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd github_hooks
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3437,7 +3377,7 @@ blocks:
       jobs:
         - name: "Build"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "statsd: Tests"
@@ -3471,7 +3411,7 @@ blocks:
         commands:
           - checkout && cd statsd
           - sem-version ruby 2.7
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3501,7 +3441,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Velocity: Deployment Preconditions"
@@ -3519,7 +3459,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd ee/velocity
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3588,7 +3528,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Zebra: Deployment Preconditions"
@@ -3606,7 +3546,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd zebra
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
@@ -3725,7 +3665,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make pull
+            - make build
             - make build
             - make push
   - name: "Scouter: Deployment Preconditions"
@@ -3743,7 +3683,7 @@ blocks:
       prologue:
         commands:
           - checkout && cd scouter
-          - make pull
+          - make build
       jobs:
         - name: "Check code"
           commands:
