@@ -69,8 +69,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Audit: Provision Prod Image"
     dependencies: []
     run:
@@ -87,9 +86,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Audit: Deployment Preconditions"
     dependencies: ["Audit: Provision Prod Image"]
     run:
@@ -160,9 +157,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "ArtifactHub: Deployment Preconditions"
     dependencies: ["ArtifactHub: Provision Prod Image"]
     run:
@@ -229,8 +224,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Auth: Provision Prod Image"
     dependencies: []
     run:
@@ -247,9 +241,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Auth: Deployment Preconditions"
     dependencies: ["Auth: Provision Prod Image"]
     run:
@@ -319,8 +311,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Badge: Provision Prod Image"
     dependencies: []
     run:
@@ -337,9 +328,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Badge: Deployment Preconditions"
     dependencies: ["Badge: Provision Prod Image"]
     run:
@@ -410,8 +399,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "BranchHub: Provision Prod Image"
     dependencies: []
     run:
@@ -428,9 +416,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "BranchHub: Deployment Preconditions"
     dependencies: ["BranchHub: Provision Prod Image"]
     run:
@@ -500,8 +486,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Dashboardhub: Provision Prod Image"
     dependencies: []
     run:
@@ -518,8 +503,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Dashboardhub: Deployment Preconditions"
     dependencies: ["Dashboardhub: Provision Prod Image"]
     run:
@@ -585,10 +569,7 @@ blocks:
       jobs:
         - name: "Image Build"
           commands:
-            - checkout
-            - cd docs
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Docs: Build test image"
     dependencies: []
     run:
@@ -600,10 +581,7 @@ blocks:
       jobs:
         - name: "Image Build"
           commands:
-            - checkout
-            - cd docs
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Docs: QA"
     dependencies: ["Docs: Build test image"]
     run:
@@ -645,8 +623,7 @@ blocks:
       jobs:
         - name: Build test image
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Front: QA"
     dependencies:
       - "Front: Provision Test Image"
@@ -729,8 +706,7 @@ blocks:
       jobs:
         - name: Build prod image
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Front: Security checks"
     dependencies:
       - "Front: Provision Prod Image"
@@ -781,8 +757,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Guard: Provision Prod Image"
     dependencies: []
     run:
@@ -799,9 +774,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Guard: Deployment Preconditions"
     dependencies: ["Guard: Provision Prod Image"]
     run:
@@ -872,8 +845,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "HooksReceiver: Provision Prod Image"
     dependencies: []
     run:
@@ -890,8 +862,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "HooksReceiver: Deployment Preconditions"
     dependencies: ["HooksReceiver: Provision Prod Image"]
     run:
@@ -961,8 +932,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "HooksProcessor Provision Prod Image"
     dependencies: []
     run:
@@ -979,8 +949,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "HooksProcessor Deployment Preconditions"
     dependencies: ["HooksProcessor Provision Prod Image"]
     run:
@@ -1051,8 +1020,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Gofer: Provision Test Image"
     dependencies: []
     run:
@@ -1069,8 +1037,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Gofer: Deployment Preconditions"
     dependencies: ["Gofer: Provision Prod Image"]
     run:
@@ -1137,8 +1104,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "GithubNotifier: Provision Prod Image"
     dependencies: []
     run:
@@ -1155,9 +1121,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "GithubNotifier: Deployment Preconditions"
     dependencies: ["GithubNotifier: Provision Prod Image"]
     run:
@@ -1227,8 +1191,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Looper: Deployment Preconditions"
     dependencies: []
     run:
@@ -1289,8 +1252,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "JobMatrix: Deployment Preconditions"
     dependencies: []
     run:
@@ -1351,8 +1313,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "DefinitionValidator: Deployment Preconditions"
     dependencies: []
     run:
@@ -1412,8 +1373,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "TaskApiMock: Provision Prod Image"
     dependencies: []
     run:
@@ -1430,8 +1390,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "TaskApiMock: Deployment Preconditions"
     dependencies: ["TaskApiMock: Provision Prod Image"]
     run:
@@ -1495,8 +1454,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Spec: Deployment Preconditions"
     dependencies: []
     run:
@@ -1556,8 +1514,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "GoferClient: Deployment Preconditions"
     dependencies: []
     run:
@@ -1619,8 +1576,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Blocks: Deployment Preconditions"
     dependencies: []
     run:
@@ -1700,8 +1656,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Ppl: Provision Test Image"
     dependencies: []
     run:
@@ -1720,8 +1675,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Ppl: Provision Prod Image"
     dependencies: []
     run:
@@ -1738,8 +1692,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Ppl: Deployment Preconditions"
     dependencies: ["Ppl: Provision Prod Image"]
     run:
@@ -1834,8 +1787,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Pre-flight Checks: Provision Prod Image"
     dependencies: []
     run:
@@ -1852,9 +1804,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Pre-flight Checks: Deployment Preconditions"
     dependencies: ["Pre-flight Checks: Provision Prod Image"]
     run:
@@ -1925,8 +1875,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "ProjectHub: Provision Prod Image"
     dependencies: []
     run:
@@ -1943,9 +1892,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "ProjectHub: Deployment Preconditions"
     dependencies: ["ProjectHub: Provision Prod Image"]
     run:
@@ -2014,8 +1961,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "ProjectHub REST API: Provision Prod Image"
     dependencies: []
     run:
@@ -2032,9 +1978,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "ProjectHub REST API: Deployment Preconditions"
     dependencies: ["ProjectHub REST API: Provision Prod Image"]
     run:
@@ -2103,9 +2047,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "public-api-gateway: Deployment Preconditions"
     dependencies: ["public-api-gateway: Provision Prod Image"]
     run:
@@ -2174,9 +2116,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Repohub: Deployment Preconditions"
     dependencies: ["Repohub: Provision Prod Image"]
     run:
@@ -2243,8 +2183,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "RBAC CE: Provision Prod Image"
     dependencies: []
     run:
@@ -2261,9 +2200,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "RBAC CE: Deployment Preconditions"
     dependencies: ["RBAC CE: Provision Prod Image"]
     run:
@@ -2334,8 +2271,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "RBAC EE: Provision Prod Image"
     dependencies: []
     run:
@@ -2352,9 +2288,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "RBAC EE: Deployment Preconditions"
     dependencies: ["RBAC EE: Provision Prod Image"]
     run:
@@ -2426,8 +2360,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "RepositoryHub Provision Prod Image"
     dependencies: []
     run:
@@ -2445,9 +2378,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "RepositoryHub Deployment Preconditions"
     dependencies: ["RepositoryHub Provision Prod Image"]
     run:
@@ -2516,9 +2447,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Loghub2: Deployment Preconditions"
     dependencies: ["Loghub2: Provision Prod Image"]
     run:
@@ -2587,9 +2516,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "MCP Server: Deployment Preconditions"
     dependencies: ["MCP Server: Provision Prod Image"]
     run:
@@ -2656,9 +2583,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Encryptor: Deployment Preconditions"
     dependencies: ["Encryptor: Provision Prod Image"]
     run:
@@ -2725,9 +2650,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Bootstrapper: Deployment Preconditions"
     dependencies: ["Bootstrapper: Provision Prod Image"]
     run:
@@ -2794,9 +2717,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Self-Hosted-Hub: Deployment Preconditions"
     dependencies: ["Self-Hosted-Hub: Provision Prod Image"]
     run:
@@ -2863,8 +2784,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Secrethub: Provision Prod Image"
     dependencies: []
     run:
@@ -2881,9 +2801,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Secrethub: Deployment Preconditions"
     dependencies: ["Secrethub: Provision Prod Image"]
     run:
@@ -2952,8 +2870,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Notifications: Provision Prod Image"
     dependencies: []
     run:
@@ -2970,9 +2887,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Notifications: Deployment Preconditions"
     dependencies: ["Notifications: Provision Prod Image"]
     run:
@@ -3043,8 +2958,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "APIv1alpha: Provision Prod Image"
     dependencies: []
     run:
@@ -3061,9 +2975,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "APIv1alpha: Deployment Preconditions"
     dependencies: ["APIv1alpha: Provision Prod Image"]
     run:
@@ -3132,8 +3044,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "APIv2: Provision Prod Image"
     dependencies: []
     run:
@@ -3150,9 +3061,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "APIv2: Deployment Preconditions"
     dependencies: ["APIv2: Provision Prod Image"]
     run:
@@ -3288,9 +3197,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Github Hooks: Provision Prod Image"
     dependencies: []
     run:
@@ -3307,9 +3214,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Github Hooks: Deployment Preconditions"
     dependencies: ["Github Hooks: Provision Prod Image"]
     run:
@@ -3377,9 +3282,7 @@ blocks:
       jobs:
         - name: "Build"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "statsd: Tests"
     dependencies: ["statsd: Provision Prod Image"]
     run:
@@ -3441,9 +3344,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Velocity: Deployment Preconditions"
     dependencies: ["Velocity: Provision Prod Image"]
     run:
@@ -3510,8 +3411,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Zebra: Provision Prod Image"
     dependencies: []
     run:
@@ -3528,9 +3428,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Zebra: Deployment Preconditions"
     dependencies: ["Zebra: Provision Prod Image"]
     run:
@@ -3647,8 +3545,7 @@ blocks:
       jobs:
         - name: "Build test image"
           commands:
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Scouter: Provision Prod Image"
     dependencies: []
     run:
@@ -3665,9 +3562,7 @@ blocks:
       jobs:
         - name: "Build prod image"
           commands:
-            - make build
-            - make build
-            - make push
+            - echo "No registry in this environment, so images are built by the jobs that use them."
   - name: "Scouter: Deployment Preconditions"
     dependencies: ["Scouter: Provision Prod Image"]
     run:
