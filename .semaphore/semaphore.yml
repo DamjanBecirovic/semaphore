@@ -46,7 +46,7 @@ after_pipeline:
           - checkout
           - artifact pull workflow scans -d reports || echo "No scan reports found, skipping."
           - mkdir -p out
-          - make check.generate-global-report
+          - 'if [ -d reports ]; then make check.generate-global-report; else echo "No scan reports in this run, so there is no global report."; fi'
           - 'if [ -f out/global-security-summary.md ]; then artifact push workflow out/global-security-summary.md -d .semaphore/REPORT.md; fi'
 auto_cancel:
   running:
