@@ -9,7 +9,9 @@ defmodule Ppl.PplSubInits.STMHandler.Compilation.Definition do
   @default_execution_limit_in_minutes 10
   @default_priority 95
 
-  @missing_machine_type_msg "Machine type and OS image for initialization job are not defined"
+  @missing_machine_type_msg "Machine type and OS image for initialization job are not defined. " <>
+                              "Set them in the organization settings (Initialization jobs) " <>
+                              "or on the agent of the project's pre-flight check (Project settings > Pre-flight checks)."
 
   def form_definition(ppl_req, pfcs, settings, mix_env) when mix_env in [:test, :stopping_test] do
     case agent_definition(pfcs, settings) do

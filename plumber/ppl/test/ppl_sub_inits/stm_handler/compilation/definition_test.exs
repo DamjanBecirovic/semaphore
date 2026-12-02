@@ -492,6 +492,29 @@ defmodule Ppl.PplSubInits.STMHandler.Compilation.Definition.Test do
     end
   end
 
+  describe "when no machine type is defined for the initialization job" do
+    @missing_machine_type_msg "Machine type and OS image for initialization job are not defined. " <>
+                                "Set them in the organization settings (Initialization jobs) " <>
+                                "or on the agent of the project's pre-flight check (Project settings > Pre-flight checks)."
+
+    test "and pre-flight checks are undefined then the error explains how to fix it" do
+      assert {:error, {:malformed, @missing_machine_type_msg}} =
+               Definition.form_definition(%{}, :undefined, %{}, :test)
+    end
+
+    test "and the project pre-flight check has no agent then the error explains how to fix it" do
+      pre_flight_checks = %{
+        "organization_pfc" => nil,
+        "project_pfc" => project_pfc() |> Map.put("agent", %{"machine_type" => ""})
+      }
+
+      settings = %{"plan_machine_type" => "", "custom_machine_type" => ""}
+
+      assert {:error, {:malformed, @missing_machine_type_msg}} =
+               Definition.form_definition(%{}, pre_flight_checks, settings, :test)
+    end
+  end
+
   describe "default_commands/2" do
     test "without pre-flight checks it uses a blobless + sparse checkout of the pipeline dir" do
       req_args = %{"working_dir" => ".semaphore", "file_name" => "semaphore.yml"}

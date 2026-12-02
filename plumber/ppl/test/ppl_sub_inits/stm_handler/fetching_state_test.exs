@@ -138,7 +138,9 @@ defmodule Ppl.PplSubInits.STMHandler.FetchingState.Test do
               %{
                 state: "done",
                 error_description:
-                  "Error: \"Machine type and OS image for initialization job are not defined\"",
+                  "Error: \"Machine type and OS image for initialization job are not defined. " <>
+                    "Set them in the organization settings (Initialization jobs) " <>
+                    "or on the agent of the project's pre-flight check (Project settings > Pre-flight checks).\"",
                 result: "failed",
                 result_reason: "malformed"
               }}

@@ -125,7 +125,11 @@ defmodule Ppl.TaskClient.CompilationTest do
     settings = %{}
 
     assert {:error, {:malformed, message}} = TaskClient.Compilation.start(ppl_req, pfcs, settings)
-    assert message =~ "Machine type and OS image for initialization job are not defined"
+
+    assert message ==
+             "Machine type and OS image for initialization job are not defined. " <>
+               "Set them in the organization settings (Initialization jobs) " <>
+               "or on the agent of the project's pre-flight check (Project settings > Pre-flight checks)."
   end
 
   def mocked_timeout(_arg_1, _arg_2, _arg_3) do
